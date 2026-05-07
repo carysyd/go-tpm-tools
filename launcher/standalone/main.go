@@ -75,7 +75,7 @@ func main() {
 		nil, // verifier client — only needed for Attest(); AttestationEvidence() works without it
 		nil, // principal token fetcher
 		nil, // container-signature fetcher
-		agent.Experiments{},
+		agent.Experiments{EnableAttestationEvidence: true},
 		logger,
 		nil, // device roots of trust
 		nil, // signed image repos
