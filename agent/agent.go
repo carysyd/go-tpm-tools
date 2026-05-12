@@ -110,6 +110,10 @@ type Experiments struct {
 	EnableGpuGcaSupport bool
 	// EnableAttestationEvidence enables the attestation evidence endpoint.
 	EnableAttestationEvidence bool
+	// EnableDummyTdxCcelQuote replaces the attestation quote with a dummy
+	// TdxCcelQuote. Intended for early-stage standalone deployments where the
+	// client does not yet validate the quote.
+	EnableDummyTdxCcelQuote bool
 }
 
 type agent struct {
@@ -379,6 +383,14 @@ func (a *agent) AttestationEvidence(_ context.Context, challenge []byte, extraDa
 		}
 	default:
 		return nil, fmt.Errorf("unknown attestation type: %T", v)
+	}
+
+	if a.experiments.EnableDummyTdxCcelQuote {
+		attestation.Quote.Quote = &attestationpb.VmAttestationQuote_TdxCcelQuote{
+			TdxCcelQuote: &attestationpb.TdxCcelQuote{
+				TdQuote: []byte("dummy-tdx-ccel-quote"),
+			},
+		}
 	}
 
 	deviceReports, err := a.attestDeviceROTs(finalNonce, opts)

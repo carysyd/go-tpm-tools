@@ -45,9 +45,10 @@ import (
 )
 
 var (
-	socketDir       = flag.String("socket-dir", "/tmp/container_launcher", "Directory in which Unix sockets are created")
-	tpmPath         = flag.String("tpm", "/dev/tpmrm0", "Path to the TPM character device")
-	useFakeVerifier = flag.Bool("fake-verifier", false, "Use an in-process fake verifier instead of GCA/ITA (for local testing)")
+	socketDir           = flag.String("socket-dir", "/tmp/container_launcher", "Directory in which Unix sockets are created")
+	tpmPath             = flag.String("tpm", "/dev/tpmrm0", "Path to the TPM character device")
+	useFakeVerifier     = flag.Bool("fake-verifier", false, "Use an in-process fake verifier instead of GCA/ITA (for local testing)")
+	dummyTdxCcelQuote   = flag.Bool("dummy-tdx-ccel-quote", false, "Replace attestation quote with a dummy TdxCcelQuote (clients must not validate the quote)")
 )
 
 func main() {
@@ -75,7 +76,10 @@ func main() {
 		nil, // verifier client — only needed for Attest(); AttestationEvidence() works without it
 		nil, // principal token fetcher
 		nil, // container-signature fetcher
-		agent.Experiments{EnableAttestationEvidence: true},
+		agent.Experiments{
+			EnableAttestationEvidence: true,
+			EnableDummyTdxCcelQuote:   *dummyTdxCcelQuote,
+		},
 		logger,
 		nil, // device roots of trust
 		nil, // signed image repos
