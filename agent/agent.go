@@ -388,7 +388,9 @@ func (a *agent) AttestationEvidence(_ context.Context, challenge []byte, extraDa
 	if a.experiments.EnableDummyTdxCcelQuote {
 		attestation.Quote.Quote = &attestationpb.VmAttestationQuote_TdxCcelQuote{
 			TdxCcelQuote: &attestationpb.TdxCcelQuote{
-				TdQuote: []byte("dummy-tdx-ccel-quote"),
+				CcelBootEventLog:  []byte("dummy-ccel-boot-event-log"),
+				CelLaunchEventLog: []byte("dummy-cel-launch-event-log"),
+				TdQuote:           []byte("dummy-tdx-ccel-quote"),
 			},
 		}
 	}
